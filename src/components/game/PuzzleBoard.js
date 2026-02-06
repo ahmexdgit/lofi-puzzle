@@ -1,47 +1,62 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useCallback } from "react";
 
 export default function PuzzleBoard({
   size,
   board,
   onTileClick,
   disabled,
-  image = "/images/puzzle1.jpg", // Default image
+  image = "/images/puzzle1.jpg",
 }) {
-  const gapSize = 2; // Small gap for cleaner look
-
+  const gapSize = 2;
   const emptyIndex = board.indexOf(0);
+  const emptyRow = Math.floor(emptyIndex / size);
+  const emptyCol = emptyIndex % size;
 
-  const canMove = (index) => {
-    const row = Math.floor(index / size);
-    const col = index % size;
-    const emptyRow = Math.floor(emptyIndex / size);
-    const emptyCol = emptyIndex % size;
-
-    return (
-      (Math.abs(row - emptyRow) === 1 && col === emptyCol) ||
-      (Math.abs(col - emptyCol) === 1 && row === emptyRow)
-    );
-  };
-
-  const tilePositions = useMemo(() => {
-    const positions = {};
-    board.forEach((value, index) => {
-      if (value !== 0) {
-        positions[value] = index;
-      }
-    });
-    return positions;
-  }, [board]);
+  const canMove = useCallback(
+    (index) => {
+      const row = Math.floor(index / size);
+      const col = index % size;
+      return (
+        (Math.abs(row - emptyRow) === 1 && col === emptyCol) ||
+        (Math.abs(col - emptyCol) === 1 && row === emptyRow)
+      );
+    },
+    [size, emptyRow, emptyCol],
+  );
 
   const tiles = useMemo(() => {
-    return Array.from({ length: size * size - 1 }, (_, i) => i + 1);
-  }, [size]);
+    const tileData = [];
+
+    for (let i = 0; i < board.length; i++) {
+      const value = board[i];
+      if (value === 0) continue;
+
+      const row = Math.floor(i / size);
+      const col = i % size;
+      const originalIndex = value - 1;
+      const originalRow = Math.floor(originalIndex / size);
+      const originalCol = originalIndex % size;
+
+      tileData.push({
+        value,
+        index: i,
+        row,
+        col,
+        originalRow,
+        originalCol,
+      });
+    }
+
+    return tileData;
+  }, [board, size]);
+
+  const tileSize = `calc((100% - ${(size - 1) * gapSize}px) / ${size})`;
 
   return (
     <div className="relative">
-      {/* Grid container for sizing */}
+      {/* Grid for aspect ratio */}
       <div
         className="relative"
         style={{
@@ -53,90 +68,58 @@ export default function PuzzleBoard({
       >
         {Array.from({ length: size * size }).map((_, index) => (
           <div
-            key={`slot-${index}`}
+            key={index}
             className="aspect-square"
           />
         ))}
       </div>
 
-      {/* Absolute positioned tiles */}
+      {/* Tiles */}
       <div className="absolute inset-0">
+        {tiles.map((tile) => {
+          const isMovable = canMove(tile.index);
+
+          return (
+            <button
+              key={tile.value}
+              type="button"
+              onClick={() => isMovable && !disabled && onTileClick(tile.index)}
+              disabled={disabled || !isMovable}
+              className={`
+                absolute rounded-sm overflow-hidden select-none
+                transition-[left,top] duration-[180ms] ease-out
+                ${isMovable && !disabled ? "cursor-pointer hover:brightness-110 hover:scale-[1.02] z-10" : "cursor-default"}
+              `}
+              style={{
+                width: tileSize,
+                height: tileSize,
+                left: `calc(${tile.col} * (100% - ${(size - 1) * gapSize}px) / ${size} + ${tile.col * gapSize}px)`,
+                top: `calc(${tile.row} * (100% - ${(size - 1) * gapSize}px) / ${size} + ${tile.row * gapSize}px)`,
+                backgroundImage: `url(${image})`,
+                backgroundSize: `${size * 100}% ${size * 100}%`,
+                backgroundPosition: `${tile.originalCol * (100 / (size - 1))}% ${tile.originalRow * (100 / (size - 1))}%`,
+              }}
+              aria-label={`Tile ${tile.value}`}
+            />
+          );
+        })}
+
+        {/* Empty slot */}
         <div
-          className="relative w-full h-full"
+          className="absolute rounded-sm bg-[var(--color-bg)]/50 transition-[left,top] duration-[180ms] ease-out"
           style={{
-            display: "grid",
-            gridTemplateColumns: `repeat(${size}, 1fr)`,
-            gridTemplateRows: `repeat(${size}, 1fr)`,
-            gap: `${gapSize}px`,
+            width: tileSize,
+            height: tileSize,
+            left: `calc(${emptyCol} * (100% - ${(size - 1) * gapSize}px) / ${size} + ${emptyCol * gapSize}px)`,
+            top: `calc(${emptyRow} * (100% - ${(size - 1) * gapSize}px) / ${size} + ${emptyRow * gapSize}px)`,
           }}
-        >
-          {tiles.map((value) => {
-            const index = tilePositions[value];
-            const row = Math.floor(index / size);
-            const col = index % size;
-            const isMovable = canMove(index);
-
-            // Original (solved) position of this tile
-            const originalIndex = value - 1;
-            const originalRow = Math.floor(originalIndex / size);
-            const originalCol = originalIndex % size;
-
-            return (
-              <button
-                key={value}
-                type="button"
-                onClick={() => isMovable && onTileClick(index)}
-                disabled={disabled || !isMovable}
-                className={`
-                  absolute
-                  rounded-sm
-                  overflow-hidden
-                  select-none
-                  ${
-                    isMovable
-                      ? "cursor-pointer hover:brightness-110 hover:scale-[1.02] z-10"
-                      : "cursor-default"
-                  }
-                  ${disabled ? "" : ""}
-                `}
-                style={{
-                  width: `calc((100% - ${(size - 1) * gapSize}px) / ${size})`,
-                  height: `calc((100% - ${(size - 1) * gapSize}px) / ${size})`,
-                  left: `calc(${col} * (100% - ${(size - 1) * gapSize}px) / ${size} + ${col * gapSize}px)`,
-                  top: `calc(${row} * (100% - ${(size - 1) * gapSize}px) / ${size} + ${row * gapSize}px)`,
-
-                  // Image tile magic
-                  backgroundImage: `url(${image})`,
-                  backgroundSize: `${size * 100}% ${size * 100}%`,
-                  backgroundPosition: `${originalCol * (100 / (size - 1))}% ${originalRow * (100 / (size - 1))}%`,
-
-                  transition:
-                    "left 180ms ease-out, top 180ms ease-out, transform 150ms ease, filter 150ms ease",
-                  willChange: "left, top, transform",
-                }}
-                aria-label={`Tile ${value}`}
-              />
-            );
-          })}
-
-          {/* Empty slot */}
-          <div
-            className="absolute rounded-sm bg-[var(--color-bg)]/50"
-            style={{
-              width: `calc((100% - ${(size - 1) * gapSize}px) / ${size})`,
-              height: `calc((100% - ${(size - 1) * gapSize}px) / ${size})`,
-              left: `calc(${emptyIndex % size} * (100% - ${(size - 1) * gapSize}px) / ${size} + ${(emptyIndex % size) * gapSize}px)`,
-              top: `calc(${Math.floor(emptyIndex / size)} * (100% - ${(size - 1) * gapSize}px) / ${size} + ${Math.floor(emptyIndex / size) * gapSize}px)`,
-              transition: "left 180ms ease-out, top 180ms ease-out",
-            }}
-          />
-        </div>
+        />
       </div>
 
       {/* Solved overlay */}
       {disabled && (
-        <div className="absolute inset-0 flex items-center justify-center bg-[var(--color-bg)]/40 backdrop-blur-[2px] rounded-lg animate-fade-in z-10">
-          <div className="text-center animate-celebrate">
+        <div className="absolute inset-0 flex items-center justify-center bg-[var(--color-bg)]/40 backdrop-blur-[2px] rounded-lg z-20">
+          <div className="text-center">
             <div className="text-5xl mb-3">🎉</div>
             <p className="text-lg font-semibold">Complete!</p>
           </div>
