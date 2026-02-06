@@ -1,26 +1,1104 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ========================================
+   LOFI THEME SYSTEM - MULTIPLE THEMES
+   ======================================== */
+
+/* ----------------------------------------
+   🌙 MIDNIGHT PURPLE (Default Dark)
+   ---------------------------------------- */
+@theme {
+  --color-bg: #1a1625;
+  --color-bg-soft: #252033;
+  --color-panel: #2d2640;
+  --color-panel-hover: #3a3350;
+  --color-tile: #4a4060;
+  --color-tile-hover: #5c5275;
+  --color-tile-active: #6e6488;
+  --color-border: #3d3555;
+  --color-border-soft: #332d47;
+  --color-text: #f0ebe3;
+  --color-text-muted: #a09aaf;
+  --color-accent: #c4b5d0;
+  --color-accent-soft: #9b8fb0;
+  --color-success: #8fc9a3;
+  --color-glow: rgba(196, 181, 208, 0.15);
+  
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --shadow-tile: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 30px rgba(196, 181, 208, 0.1);
+  
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ----------------------------------------
+   ☕ COFFEE HOUSE
+   ---------------------------------------- */
+[data-theme="coffee"] {
+  --color-bg: #1c1816;
+  --color-bg-soft: #262019;
+  --color-panel: #2f2720;
+  --color-panel-hover: #3d332a;
+  --color-tile: #4a3f34;
+  --color-tile-hover: #5c4f42;
+  --color-tile-active: #6e5f50;
+  --color-border: #3d342b;
+  --color-border-soft: #332c24;
+  --color-text: #f5ebe0;
+  --color-text-muted: #b8a99a;
+  --color-accent: #d4a574;
+  --color-accent-soft: #c49464;
+  --color-success: #8fbc8f;
+  --color-glow: rgba(212, 165, 116, 0.12);
+  
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --shadow-tile: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 30px rgba(212, 165, 116, 0.08);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ----------------------------------------
+   🌊 OCEAN DEEP
+   ---------------------------------------- */
+[data-theme="ocean"] {
+  --color-bg: #0f1419;
+  --color-bg-soft: #151d24;
+  --color-panel: #1a252e;
+  --color-panel-hover: #243340;
+  --color-tile: #2a3f50;
+  --color-tile-hover: #365166;
+  --color-tile-active: #42637c;
+  --color-border: #243340;
+  --color-border-soft: #1e2b36;
+  --color-text: #e8f1f8;
+  --color-text-muted: #8ba3b8;
+  --color-accent: #64b5c6;
+  --color-accent-soft: #4da3b4;
+  --color-success: #6bcb9a;
+  --color-glow: rgba(100, 181, 198, 0.12);
+  
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-tile: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 30px rgba(100, 181, 198, 0.1);
+}
+
+/* ----------------------------------------
+   🌲 FOREST NIGHT
+   ---------------------------------------- */
+[data-theme="forest"] {
+  --color-bg: #141a16;
+  --color-bg-soft: #1a221c;
+  --color-panel: #212b24;
+  --color-panel-hover: #2a3830;
+  --color-tile: #334438;
+  --color-tile-hover: #3f5444;
+  --color-tile-active: #4b6450;
+  --color-border: #2a3830;
+  --color-border-soft: #232d26;
+  --color-text: #e8f0ea;
+  --color-text-muted: #94a89a;
+  --color-accent: #7cb889;
+  --color-accent-soft: #6aa677;
+  --color-success: #7cb889;
+  --color-glow: rgba(124, 184, 137, 0.12);
+  
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --shadow-tile: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 30px rgba(124, 184, 137, 0.08);
+}
+
+/* ----------------------------------------
+   🌅 SUNSET WARM
+   ---------------------------------------- */
+[data-theme="sunset"] {
+  --color-bg: #1a1514;
+  --color-bg-soft: #261e1b;
+  --color-panel: #302522;
+  --color-panel-hover: #3f322e;
+  --color-tile: #4d3d38;
+  --color-tile-hover: #5f4d46;
+  --color-tile-active: #715d54;
+  --color-border: #3f332e;
+  --color-border-soft: #352a26;
+  --color-text: #f8ece8;
+  --color-text-muted: #bfa69e;
+  --color-accent: #e89b7b;
+  --color-accent-soft: #d68a6a;
+  --color-success: #8fbc8f;
+  --color-glow: rgba(232, 155, 123, 0.12);
+  
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --shadow-tile: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 30px rgba(232, 155, 123, 0.1);
+}
+
+/* ----------------------------------------
+   🔮 SYNTHWAVE / CYBERPUNK
+   ---------------------------------------- */
+[data-theme="synthwave"] {
+  --color-bg: #13111c;
+  --color-bg-soft: #1a1726;
+  --color-panel: #221e30;
+  --color-panel-hover: #2d2840;
+  --color-tile: #362f4a;
+  --color-tile-hover: #453c5e;
+  --color-tile-active: #544972;
+  --color-border: #2d2840;
+  --color-border-soft: #262238;
+  --color-text: #f0e6ff;
+  --color-text-muted: #a89ec4;
+  --color-accent: #ff7edb;
+  --color-accent-soft: #c86bae;
+  --color-success: #72f1b8;
+  --color-glow: rgba(255, 126, 219, 0.15);
+  
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-tile: 0 2px 8px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 126, 219, 0.05);
+  --shadow-glow: 0 0 40px rgba(255, 126, 219, 0.15);
+}
+
+/* ----------------------------------------
+   ❄️ NORD FROST
+   ---------------------------------------- */
+[data-theme="nord"] {
+  --color-bg: #2e3440;
+  --color-bg-soft: #3b4252;
+  --color-panel: #434c5e;
+  --color-panel-hover: #4c566a;
+  --color-tile: #4c566a;
+  --color-tile-hover: #5a657a;
+  --color-tile-active: #68748a;
+  --color-border: #4c566a;
+  --color-border-soft: #434c5e;
+  --color-text: #eceff4;
+  --color-text-muted: #a3aebe;
+  --color-accent: #88c0d0;
+  --color-accent-soft: #81a1c1;
+  --color-success: #a3be8c;
+  --color-glow: rgba(136, 192, 208, 0.1);
+  
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.25);
+  --shadow-tile: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 30px rgba(136, 192, 208, 0.08);
+}
+
+/* ----------------------------------------
+   🧛 DRACULA
+   ---------------------------------------- */
+[data-theme="dracula"] {
+  --color-bg: #1e1f29;
+  --color-bg-soft: #282a36;
+  --color-panel: #2d303d;
+  --color-panel-hover: #363948;
+  --color-tile: #44475a;
+  --color-tile-hover: #515468;
+  --color-tile-active: #5e6176;
+  --color-border: #44475a;
+  --color-border-soft: #383a4a;
+  --color-text: #f8f8f2;
+  --color-text-muted: #a8a8b0;
+  --color-accent: #bd93f9;
+  --color-accent-soft: #a87de8;
+  --color-success: #50fa7b;
+  --color-glow: rgba(189, 147, 249, 0.12);
+  
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --shadow-tile: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 30px rgba(189, 147, 249, 0.1);
+}
+
+/* ----------------------------------------
+   🌸 SAKURA NIGHT
+   ---------------------------------------- */
+[data-theme="sakura"] {
+  --color-bg: #1a161a;
+  --color-bg-soft: #241f24;
+  --color-panel: #2d272d;
+  --color-panel-hover: #3a333a;
+  --color-tile: #4a404a;
+  --color-tile-hover: #5c505c;
+  --color-tile-active: #6e606e;
+  --color-border: #3a333a;
+  --color-border-soft: #302a30;
+  --color-text: #f8f0f4;
+  --color-text-muted: #b8a0ac;
+  --color-accent: #f4a7bb;
+  --color-accent-soft: #e295a8;
+  --color-success: #98d4a4;
+  --color-glow: rgba(244, 167, 187, 0.12);
+  
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --shadow-tile: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 30px rgba(244, 167, 187, 0.1);
+}
+
+/* ----------------------------------------
+   🍦 CREAM LIGHT (Sexy Light Theme)
+   ---------------------------------------- */
+[data-theme="light"] {
+  --color-bg: #f5efe6;
+  --color-bg-soft: #ebe4d8;
+  --color-panel: #faf7f2;
+  --color-panel-hover: #f0ebe3;
+  --color-tile: #e8e0d4;
+  --color-tile-hover: #ddd4c6;
+  --color-tile-active: #d2c8b8;
+  --color-border: #d8d0c4;
+  --color-border-soft: #e5ddd1;
+  --color-text: #4a4238;
+  --color-text-muted: #8a8078;
+  --color-accent: #9b8a7a;
+  --color-accent-soft: #b8a898;
+  --color-success: #7ab089;
+  --color-glow: rgba(155, 138, 122, 0.1);
+  
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-tile: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-glow: 0 0 30px rgba(155, 138, 122, 0.08);
+}
+
+/* ========================================
+   BASE STYLES
+   ======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: "Inter", system-ui, sans-serif;
+  transition: background-color var(--transition-smooth), color var(--transition-smooth);
+  min-height: 100vh;
+}
+
+/* ========================================
+   LOFI COMPONENTS
+   ======================================== */
+
+.lofi-container {
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-soft), var(--shadow-glow);
+  transition: all var(--transition-smooth);
+}
+
+.lofi-container:hover {
+  box-shadow: var(--shadow-soft), 0 0 50px var(--color-glow);
+}
+
+.lofi-panel {
+  background: var(--color-bg-soft);
+  border: 1px solid var(--color-border-soft);
+  border-radius: 1rem;
+  transition: all var(--transition-smooth);
+}
+
+.lofi-tile {
+  background: var(--color-tile);
+  border: 1px solid var(--color-border);
+  border-radius: 0rem;
+  /* border-radius: 0.875rem; */
+  box-shadow: var(--shadow-tile);
+  color: var(--color-text);
+  font-weight: 600;
+  transition: transform var(--transition-fast), 
+              background var(--transition-fast), 
+              box-shadow var(--transition-fast);
+  user-select: none;
+}
+
+.lofi-tile:hover:not(:disabled) {
+  background: var(--color-tile-hover);
+  box-shadow: var(--shadow-tile), 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.lofi-tile:active:not(:disabled) {
+  background: var(--color-tile-active);
+  transform: scale(0.96) !important;
+}
+
+.lofi-tile:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lofi-empty {
+  /* background: var(--color-bg); */
+  /* border: 2px dashed var(--color-border-soft); */
+  border-radius: 0.875rem;
+  opacity: 0.4;
+}
+
+.lofi-btn {
+  background: var(--color-tile);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  color: var(--color-text);
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.lofi-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 40%, var(--color-glow) 50%, transparent 60%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.lofi-btn:hover::before {
+  transform: translateX(100%);
+}
+
+.lofi-btn:hover {
+  background: var(--color-tile-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-tile);
+}
+
+.lofi-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.lofi-btn-icon {
+  background: transparent;
+  border: 1px solid var(--color-border-soft);
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.625rem;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  transition: all var(--transition-fast);
+}
+
+.lofi-btn-icon:hover {
+  background: var(--color-tile);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.lofi-size-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  background: transparent;
+  border: 1px solid var(--color-border-soft);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.lofi-size-btn:hover {
+  background: var(--color-tile);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.lofi-size-btn.active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.lofi-badge {
+  background: var(--color-tile);
+  border: 1px solid var(--color-border-soft);
+  border-radius: 9999px;
+  padding: 0.375rem 0.875rem;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  transition: all var(--transition-smooth);
+}
+
+.lofi-badge-success {
+  background: var(--color-success);
+  border-color: var(--color-success);
+  color: var(--color-bg);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.text-accent {
+  color: var(--color-accent);
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes celebrate {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.05); }
+  50% { transform: scale(0.95); }
+  75% { transform: scale(1.02); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+.animate-celebrate {
+  animation: celebrate 0.5s ease-in-out;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ========================================
+   DECORATIVE ELEMENTS
+   ======================================== */
+
+.vinyl-decoration {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    var(--color-panel) 0deg,
+    var(--color-bg-soft) 30deg,
+    var(--color-panel) 60deg,
+    var(--color-bg-soft) 90deg,
+    var(--color-panel) 120deg,
+    var(--color-bg-soft) 150deg,
+    var(--color-panel) 180deg,
+    var(--color-bg-soft) 210deg,
+    var(--color-panel) 240deg,
+    var(--color-bg-soft) 270deg,
+    var(--color-panel) 300deg,
+    var(--color-bg-soft) 330deg,
+    var(--color-panel) 360deg
+  );
+  opacity: 0.08;
+  animation: spin 40s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.02;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Music visualizer bars */
+@keyframes music-bar-1 {
+  0%, 100% { height: 4px; }
+  50% { height: 12px; }
+}
+
+@keyframes music-bar-2 {
+  0%, 100% { height: 8px; }
+  50% { height: 4px; }
+}
+
+@keyframes music-bar-3 {
+  0%, 100% { height: 6px; }
+  50% { height: 10px; }
+}
+
+.animate-music-bar-1 {
+  animation: music-bar-1 0.8s ease-in-out infinite;
+}
+
+.animate-music-bar-2 {
+  animation: music-bar-2 0.6s ease-in-out infinite;
+}
+
+.animate-music-bar-3 {
+  animation: music-bar-3 0.7s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+
+/* ========================================
+   DYNAMIC ISLAND - BUTTERY SMOOTH
+   ======================================== */
+
+.island-wrapper {
+  position: relative;
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  
+  /* GPU acceleration */
+  will-change: width, height, border-radius, transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  
+  /* Smooth shadow */
+  box-shadow: 
+    0 4px 24px -4px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+}
+
+/* Collapsed state */
+.island-wrapper.island-collapsed {
+  width: 180px;
+  height: 44px;
+  border-radius: 22px;
+  cursor: pointer;
+  
+  transition: 
+    width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    height 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    border-radius 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.2s ease,
+    box-shadow 0.3s ease;
+}
+
+.island-wrapper.island-collapsed:hover {
+  width: 195px;
+  transform: scale(1.02);
+  box-shadow: 
+    0 8px 32px -4px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 0 40px -10px var(--color-glow);
+}
+
+.island-wrapper.island-collapsed:active {
+  transform: scale(0.98);
+}
+
+/* Expanded state */
+.island-wrapper.island-expanded {
+  width: 340px;
+  height: auto;
+  min-height: 400px;
+  border-radius: 28px;
+  cursor: default;
+  
+  transition: 
+    width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    height 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    min-height 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-radius 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s ease;
+    
+  box-shadow: 
+    0 25px 60px -15px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 0 80px -20px var(--color-glow);
+}
+
+@media (min-width: 640px) {
+  .island-wrapper.island-expanded {
+    width: 380px;
+  }
+}
+
+/* Inner container */
+.island-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Collapsed content */
+.island-collapsed-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  gap: 8px;
+  height: 44px;
+  
+  transition: 
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Expanded content */
+.island-expanded-content {
+  position: relative;
+  width: 100%;
+  
+  transition: opacity 0.3s ease 0.15s;
+}
+
+/* ===== Island Components ===== */
+
+.island-close-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-tile);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  border: none;
+  cursor: pointer;
+  
+  transition: 
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.island-close-btn:hover {
+  background: var(--color-tile-hover);
+  color: var(--color-text);
+  transform: scale(1.1);
+}
+
+.island-close-btn:active {
+  transform: scale(0.95);
+}
+
+.island-tab {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  
+  transition: 
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.island-tab:hover {
+  color: var(--color-text);
+  background: var(--color-bg-soft);
+}
+
+.island-tab:active {
+  transform: scale(0.97);
+}
+
+.island-tab.active {
+  color: var(--color-text);
+  background: var(--color-tile);
+}
+
+.island-icon-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-tile);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  border: none;
+  cursor: pointer;
+  
+  transition: 
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.island-icon-btn:hover {
+  background: var(--color-tile-hover);
+  color: var(--color-text);
+  transform: scale(1.08);
+}
+
+.island-icon-btn:active {
+  transform: scale(0.92);
+}
+
+.island-play-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-bg);
+  border: none;
+  cursor: pointer;
+  
+  transition: 
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.2s ease;
+}
+
+.island-play-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 24px -4px var(--color-glow);
+}
+
+.island-play-btn:active {
+  transform: scale(0.95);
+}
+
+.island-slider {
+  height: 4px;
+  background: var(--color-bg-soft);
+  border-radius: 2px;
+  appearance: none;
+  cursor: pointer;
+  transition: height 0.15s ease;
+}
+
+.island-slider:hover {
+  height: 6px;
+}
+
+.island-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-text);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.island-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.island-slider::-webkit-slider-thumb:active {
+  transform: scale(1.1);
+}
+
+.island-playlist-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  
+  transition: 
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.island-playlist-item:hover {
+  background: var(--color-bg-soft);
+  color: var(--color-text);
+}
+
+.island-playlist-item:active {
+  transform: scale(0.98);
+}
+
+.island-playlist-item.active {
+  background: var(--color-tile);
+  color: var(--color-text);
+}
+
+.island-theme-btn {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: var(--color-bg-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid transparent;
+  cursor: pointer;
+  
+  transition: 
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.island-theme-btn:hover {
+  background: var(--color-tile);
+  transform: scale(1.1);
+}
+
+.island-theme-btn:active {
+  transform: scale(0.95);
+}
+
+.island-theme-btn.active {
+  background: var(--color-tile);
+  border-color: var(--color-accent);
+  transform: scale(1.1);
+}
+
+.island-toggle {
+  width: 46px;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--color-bg);
+  position: relative;
+  border: none;
+  cursor: pointer;
+  
+  transition: background 0.3s ease;
+}
+
+.island-toggle.active {
+  background: var(--color-accent);
+}
+
+.island-toggle-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.island-toggle.active .island-toggle-knob {
+  transform: translateX(18px);
+}
+
+.island-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--color-tile);
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  
+  transition: 
+    background 0.2s ease,
+    transform 0.15s ease;
+}
+
+.island-action-btn:hover {
+  background: var(--color-tile-hover);
+  transform: translateY(-2px);
+}
+
+.island-action-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ===== Music bar animations ===== */
+@keyframes music-bar-1 {
+  0%, 100% { height: 4px; }
+  50% { height: 12px; }
+}
+
+@keyframes music-bar-2 {
+  0%, 100% { height: 8px; }
+  50% { height: 5px; }
+}
+
+@keyframes music-bar-3 {
+  0%, 100% { height: 6px; }
+  50% { height: 11px; }
+}
+
+.animate-music-bar-1 {
+  animation: music-bar-1 0.8s ease-in-out infinite;
+}
+
+.animate-music-bar-2 {
+  animation: music-bar-2 0.65s ease-in-out infinite 0.1s;
+}
+
+.animate-music-bar-3 {
+  animation: music-bar-3 0.75s ease-in-out infinite 0.2s;
+}
+
+/* ===== Scrollbar ===== */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 2px;
+}
+
+/* Music bar animations */
+@keyframes music-bar-1 {
+  0%, 100% { height: 4px; }
+  50% { height: 12px; }
+}
+
+@keyframes music-bar-2 {
+  0%, 100% { height: 8px; }
+  50% { height: 5px; }
+}
+
+@keyframes music-bar-3 {
+  0%, 100% { height: 6px; }
+  50% { height: 11px; }
+}
+
+.animate-music-bar-1 {
+  animation: music-bar-1 0.8s ease-in-out infinite;
+}
+
+.animate-music-bar-2 {
+  animation: music-bar-2 0.6s ease-in-out infinite 0.1s;
+}
+
+.animate-music-bar-3 {
+  animation: music-bar-3 0.7s ease-in-out infinite 0.2s;
+}
+
+/* Scrollbar */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 2px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-soft);
+}
+
+/* Minimal control buttons */
+.control-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid var(--color-border-soft);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.control-btn:hover {
+  background: var(--color-tile);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.control-btn:active {
+  transform: scale(0.95);
+}
+
+.control-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Float animation for welcome screen */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
 }
